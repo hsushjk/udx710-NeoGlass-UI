@@ -1,0 +1,58 @@
+# ============================================================
+#  NeoGlass-UI — Git 忽略规则
+# ============================================================
+
+# ---------- adb 工具链（随 .bat 一起放在仓库根目录，体积大且可自行下载） ----------
+adb.exe
+AdbWinApi.dll
+AdbWinUsbApi.dll
+AdbWinUsbApi*.dll
+*.pdb
+
+# ---------- 常见 web 构建产物 / 缓存 ----------
+# 注：本仓库中 8080/dist 为设备实际运行的发布产物，需纳入版本控制，故不忽略 dist/
+node_modules/
+.pnpm-store/
+.vite/
+.cache/
+.nuxt/
+.output/
+coverage/
+*.local
+
+# ---------- 日志与临时文件 ----------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.tmp
+*.temp
+*~
+
+# ---------- 编辑器 / IDE ----------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+*.suo
+*.user
+*.sln.docstates
+*.swp
+*.swo
+
+# ---------- 操作系统 ----------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# ---------- 设备端 / 本地调试遗留 ----------
+# push 脚本可能临时产生的内容
+adb_pull_*/
+*.bak
+*.orig
+*.rej

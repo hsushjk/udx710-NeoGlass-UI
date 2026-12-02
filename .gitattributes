@@ -1,0 +1,67 @@
+# ============================================================
+#  NeoGlass-UI — Git 属性
+#  保持跨平台 checkout 的文件字节原样，避免换行/编码问题
+# ============================================================
+
+# ---------- 全局默认 ----------
+# clone 到 Linux/macOS 后再拷回 Windows 也不会把 CRLF 改成 LF
+* text=auto eol=crlf
+
+# ---------- Windows 脚本：必须保持 CRLF，否则 cmd.exe 解析异常 ----------
+# 注意：UI切换.bat 使用 GBK(cp936) 编码、无 BOM。Git 不做编码转换，
+# 但禁止过滤/差异驱动干扰，避免中文提示在 cmd 中乱码。
+*.bat  text eol=crlf -diff
+*.cmd  text eol=crlf -diff
+
+# ---------- 前端源码：统一 LF ----------
+*.html text eol=lf
+*.css  text eol=lf
+*.js   text eol=lf
+*.mjs  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+
+# ---------- 二进制：禁止任何换行/文本处理 ----------
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.bmp  binary
+*.svg  text eol=lf
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.eot  binary
+*.otf  binary
+*.gz   binary
+*.zip  binary
+*.7z   binary
+*.exe  binary
+*.dll  binary
+*.so   binary
+*.bin  binary
+
+# ---------- 文档 ----------
+*.pdf  binary
+*.doc  binary
+*.docx binary
+*.xls  binary
+*.xlsx binary
+*.ppt  binary
+*.pptx binary
+
+# ---------- 语言统计 ----------
+*.html linguist-detectable=true linguist-language=HTML
+*.css  linguist-detectable=true linguist-language=CSS
+*.js   linguist-detectable=true linguist-language=JavaScript
+*.bat  linguist-detectable=false
+
+# ---------- 发布产物：折叠进 GitHub 的文件树，避免 diff 噪音 ----------
+newui/8080/dist/**       linguist-generated=true
+newui-lite/8080/dist/**  linguist-generated=true
+newui/9527/www/bg.png    linguist-detectable=false
+newui-lite/9527/www/bg.png linguist-detectable=false

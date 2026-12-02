@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>SOYEALINK-WebUI</title>
+    <link rel="stylesheet" href="./layui/css/layui.css">
+    <link rel="stylesheet" href="./index.css">
+    <script src="./layui/layui.js"></script>
+    <script src="./index.js"></script>
+</head>
+
+<body>
+    <div class="mobile-header">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">
+            <i class="layui-icon layui-icon-spread-left"></i>
+        </button>
+        <h1>SOYEALINK</h1>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>SOYEALINK</h2>
+            <p>5G_CPE</p>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="#" class="active" onclick='showSection("dashboard")'><i class="layui-icon layui-icon-console"></i>概况</a></li>
+            <li><a href="#" onclick='showSection("sms")'><i class="layui-icon layui-icon-email"></i>短信收发</a></li>
+            <li><a href="#" onclick='showSection("atcommand")'><i class="layui-icon layui-icon-code-circle"></i>AT命令</a></li>
+            <li><a href="#" onclick='showSection("atweb")'><i class="layui-icon layui-icon-set"></i>基带调试</a></li>
+            <li><a href="#" onclick='showSection("usbmodeweb")'><i class="layui-icon layui-icon-component"></i>USB模式</a></li>
+            <li><a href="#" onclick='showSection("terminalweb")'><i class="layui-icon layui-icon-senior"></i>网页终端</a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            UDX710
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <div class="main-content">
+        <!-- 概况 -->
+        <div id="dashboard-section">
+            <div class="quick-actions">
+                <div class="action-btn">
+                    <i class="layui-icon layui-icon-eye"></i>
+                    <div>SIM状态</div>
+                    <div class="action-btn-text" id="simStatus">--</div>
+                </div>
+                <div class="action-btn">
+                    <i class="layui-icon layui-icon-website"></i>
+                    <div>网络状态</div>
+                    <div class="action-btn-text" id="networkStatus">--</div>
+                </div>
+                <div class="action-btn">
+                    <i class="layui-icon layui-icon-engine"></i>
+                    <div>设备温度</div>
+                    <div class="action-btn-text" id="temperature">--</div>
+                </div>
+                <div class="action-btn">
+                    <i class="layui-icon layui-icon-wifi"></i>
+                    <div>信号强度</div>
+                    <div class="action-btn-text" id="RSRP">--</div>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon device-icon-card">
+                            <i class="layui-icon layui-icon-tips layui-font-24"></i>
+                        </div>
+                        <div class="card-title">设备信息</div>
+                    </div>
+                    <table class="info-table">
+                        <tr><td>IMEI</td><td id="imei">--</td></tr>
+                        <tr><td>ICCID</td><td id="iccid">--</td></tr>
+                        <tr><td>运营商</td><td id="ISP">--</td></tr>
+                        <tr><td>运行时间</td><td id="uptime">--</td></tr>
+                        <tr>
+                            <td>可用内存</td>
+                            <td>
+                                <div class="signal-strength-container">
+                                    <div class="signal-bar-container">
+                                        <div class="signal-bar signal-bar-normal" id="memory-bar"></div>
+                                        <div class="signal-text" id="memory-text">--</div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr><td>后台版本</td><td id="ver">--</td></tr>
+                        <tr><td>内核版本</td><td id="kernel_version">--</td></tr>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon network-icon-card">
+                            <i class="layui-icon layui-icon-website layui-font-24"></i>
+                        </div>
+                        <div class="card-title">网络信息</div>
+                    </div>
+                    <table class="info-table">
+                        <tr><td>网络类型</td><td id="technology"></td></tr>
+                        <tr><td>频段BAND</td><td id="Band">--</td></tr>
+                        <tr><td>频道编号ARFCN</td><td id="ARFCN">--</td></tr>
+                        <tr><td>小区标识PCI</td><td id="PCI">--</td></tr>
+                        <tr>
+                            <td>信号强度RSRP</td>
+                            <td>
+                                <div class="signal-strength-container">
+                                    <div class="signal-bar-container">
+                                        <div class="signal-bar" id="rsrp-bar"></div>
+                                        <div class="signal-text" id="rsrp-quality"></div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>信号质量RSRQ</td>
+                            <td>
+                                <div class="signal-strength-container">
+                                    <div class="signal-bar-container">
+                                        <div class="signal-bar signal-bar-good" id="rsrq-bar"></div>
+                                        <div class="signal-text" id="rsrq-text">--</div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>信噪比SINR</td>
+                            <td>
+                                <div class="signal-strength-container">
+                                    <div class="signal-bar-container">
+                                        <div class="signal-bar signal-bar-good" id="sinr-bar"></div>
+                                        <div class="signal-text" id="sinr-text">--</div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr><td>优先级QCI</td><td id="qci">--</td></tr>
+                        <tr><td>上行速率</td><td id="ul" style="color:#27ae60">--</td></tr>
+                        <tr><td>下行速率</td><td id="dl" style="color:#27ae60">--</td></tr>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon temp-icon-card">
+                            <i class="layui-icon layui-icon-engine layui-font-24"></i>
+                        </div>
+                        <div class="card-title">温度监控</div>
+                    </div>
+                    <table class="info-table" id="tempTableBody"></table>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="info-card">
+                    <div class="card-header">
+                        <div class="card-icon search-icon-card">
+                            <i class="layui-icon layui-icon-search layui-font-24"></i>
+                        </div>
+                        <div class="card-title">附近基站<span id="technology2"></span></div>
+                    </div>
+                    <table class="network-table">
+                        <thead>
+                            <tr>
+                                <th>BAND<small>频段</small></th>
+                                <th>ARFCN<small>频道编号</small></th>
+                                <th>PCI<small>小区标识</small></th>
+                                <th>RSRP<small>信号强度</small></th>
+                                <th>RSRQ<small>信号质量</small></th>
+                                <th>SINR<small>信噪比</small></th>
+                            </tr>
+                        </thead>
+                        <tbody id="networkTableBody">
+                            <tr>
+                                <td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 短信收发 -->
+        <div id="sms-section" style="display:none">
+            <div class="info-card">
+                <h2>发短信</h2>
+                <div>
+                    <div style="margin:20px 0 10px">
+                        <label for="ToNumInput">收件人：</label>
+                        <input id="ToNumInput" type="text" class="layui-input" style="width:280px;display:inline-block;margin-right:10px">
+                        <button id="sendSMSBtn" class="layui-btn layui-btn-radius layui-btn-normal">
+                            <i class="layui-icon layui-icon-release"></i>发送
+                        </button>
+                    </div>
+                    <div>
+                        <label for="Text_Content">发送内容：</label>
+                        <textarea id="Text_Content" class="layui-textarea" style="width:100%;height:200px;margin:10px 0 0"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card" style="margin-top:20px">
+                <h2 style="margin:0 0 20px">收件箱</h2>
+                <div>
+                    <button class="layui-btn layui-btn-radius layui-btn-normal" id="refreshData">
+                        <i class="layui-icon layui-icon-refresh"></i>刷新
+                    </button>
+                    <button class="layui-btn layui-btn-danger layui-btn-radius" id="deleteSelected">删除</button>
+                    <button class="layui-btn layui-btn-danger layui-btn-radius" id="delete_SMS_DB">清空</button>
+                    <br><br>
+                    
+                    <div id="smsInfo" style="margin-bottom:10px">
+                        <span id="smsCount">条数:0</span>
+                        <span id="totalPages" style="margin-left:20px">页数:0</span>
+                        <span id="itemsPerPage" style="margin-left:20px">每页:0</span>
+                    </div>
+                    
+                    <table id="smsTable" class="layui-table"></table>
+                    <hr>
+                    
+                    <div id="paginationContainer" style="margin-top:10px;display:flex;align-items:center">
+                        <button id="prevPage" class="layui-btn layui-btn-radius layui-btn-normal" style="margin-right:10px" disabled="disabled">
+                            <i class="layui-icon layui-icon-left"></i>上一页
+                        </button>
+                        <button id="nextPage" class="layui-btn layui-btn-radius layui-btn-normal">
+                            下一页<i class="layui-icon layui-icon-right"></i>
+                        </button>
+                        <select id="pageSelect" class="layui-select" style="width:80px;margin-left:10px"></select>
+                        <select id="limitSelect" lay-filter="limitSelect" class="layui-select" style="width:80px;margin-left:10px">
+                            <option value="10">10条/页</option>
+                            <option value="25">25条/页</option>
+                            <option value="50">50条/页</option>
+                            <option value="100">100条/页</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AT命令 -->
+        <div id="atcommand-section" style="display:none">
+            <div class="info-card">
+                <div>
+                    <div style="margin-bottom:10px">
+                        <div><label for="atCommandInput">AT命令：</label></div>
+                        <br>
+                        <div style="display:flex;align-items:center">
+                            <input id="atCommandInput" type="text" class="layui-input" lay-affix="clear" style="width:280px;display:inline-block;margin-right:10px">
+                            <button id="sendAtCommandBtn" class="layui-btn layui-btn-radius layui-btn-normal" style="margin-right:0">发送</button>
+                        </div>
+                    </div>
+                    
+                    <div class="layui-panel">
+                        <div style="padding:15px 0 0 15px">常用命令，点击快捷输入</div>
+                        <div id="atcommand-btns">
+                            <button class="layui-btn layui-btn-primary layui-border layui-btn-sm">查询ICCID：AT+CCID</button>
+                            <button class="layui-btn layui-btn-primary layui-border layui-btn-sm">查询IMEI：AT+GSN</button>
+                            <button class="layui-btn layui-btn-primary layui-border layui-btn-sm">查询IMEI：AT+CGSN</button>
+                            <button class="layui-btn layui-btn-primary layui-border layui-btn-sm">查询IMEI：AT+SPIMEI?</button>
+                            <button class="layui-btn layui-btn-primary layui-border layui-btn-sm">查询签约速率：AT+CGEQOSRDP</button>
+                            <button class="layui-btn layui-btn-primary layui-border layui-btn-sm">查询签约速率：AT+C5GQOSRDP</button>
+                            <button class="layui-btn layui-btn-primary layui-border layui-btn-sm">修改IMEI：AT+SPIMEI=0,"861720063084223"</button>
+                        </div>
+                    </div>
+                    
+                    <div style="margin:20px 0 0">
+                        <label for="atCommandResponse">响应内容：</label>
+                        <textarea id="atCommandResponse" class="layui-textarea" style="width:100%;height:800px;margin:10px 0 0" readonly="readonly"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 其他功能 -->
+        <div id="atweb-section" style="display:none">
+            <div class="info-card">
+                <div>
+                    <iframe id="atweb" src="" width="100%" height="1000px" border="0" marginwidth="0" marginheight="0" scrolling="no" allowtransparency="yes" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div id="usbmodeweb-section" style="display:none">
+            <div class="info-card">
+                <div>
+                    <iframe id="usbmodeweb" src="" width="100%" height="1000px" border="0" marginwidth="0" marginheight="0" scrolling="no" allowtransparency="yes" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div id="terminalweb-section" style="display:none">
+            <div class="info-card">
+                <div>
+                    <iframe id="terminalweb" src="" width="100%" height="1000px" border="0" marginwidth="0" marginheight="0" scrolling="no" allowtransparency="yes" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const currentIp = window.location.hostname;
+        const url_8080 = `http://${currentIp}:8080`;
+        const url_51887 = `http://${currentIp}:51887`;
+        const url_7681 = `http://${currentIp}:7681`;
+
+        document.getElementById('atweb').src = url_8080;
+        document.getElementById('usbmodeweb').src = url_51887;
+        document.getElementById('terminalweb').src = url_7681;
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function showSection(sectionName) {
+            const sections = ['dashboard', 'sms', 'atcommand', 'atweb', 'usbmodeweb', 'terminalweb'];
+            sections.forEach((section) => {
+                const element = document.getElementById(section + '-section');
+                if (element) element.style.display = 'none';
+            });
+            
+            const targetSection = document.getElementById(sectionName + '-section');
+            if (targetSection) targetSection.style.display = 'block';
+            
+            if (window.innerWidth <= 768) {
+                toggleSidebar();
+            }
+            
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            navLinks.forEach((link) => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                const sidebar = document.getElementById('sidebar');
+                const overlay = document.getElementById('overlay');
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
